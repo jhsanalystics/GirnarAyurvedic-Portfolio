@@ -9,8 +9,8 @@
 Open `login.html` in a web browser. No installation is needed.
 
 ## Demo sign-in
-- Username: `Admin`
-- Password: `Admin`
+- Username: `****`
+- Password: `****`
 
 After sign-in, the page opens `../index.html` (one folder above). Add your own page there.
 
