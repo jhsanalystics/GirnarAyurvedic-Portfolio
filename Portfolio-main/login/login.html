@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katson Logistics – Sign in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ LEFT: INFO PANEL ============ -->
+  <section class="info">
+    <div class="ring r1" aria-hidden="true">
+      <span class="ico i1"><svg viewBox="0 0 24 24"><path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="m3 7.500 9 4.500 9-4.500M12 12v9"/></svg></span>
+    </div>
+    <div class="ring r2" aria-hidden="true">
+      <span class="ico i2"><svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg></span>
+      <span class="ico i3"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span>
+    </div>
+
+    <div class="info-body">
+      <p class="eyebrow">LOGISTICS INSIGHTS</p>
+      <h1>Welcome to <span>Katson Logistics  2.0</span></h1>
+      <!-- <p class="lead">Access fleet dashboards, shipment tracking and shared resources from one central place.</p> -->
+
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Data-driven business dashboards for performance monitoring</li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Customized reports for key business functions</li>
+        <li><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Actionable insights for better decision-making</li>
+      </ul>
+    </div>
+
+    <p class="copy">© 2026 JHS. All rights reserved.</p>
+  </section>
+
+  <!-- ============ RIGHT: SIGN-IN PANEL ============ -->
+  <section class="panel">
+    <div class="wrap">
+
+      <!-- Your exact logo, split in two layers:
+           1) building + boxes + name (appears first, no truck)
+           2) the truck (drives in and parks in its original spot) -->
+      <div class="lockup" role="img" aria-label="Katson Logistics">
+        <div class="road" aria-hidden="true"></div>
+        <img class="base" src="katson-logo-base.png" alt="" width="1020" height="363">
+        <div class="truck" aria-hidden="true">
+          <i class="puff" style="--i:0"></i>
+          <i class="puff" style="--i:1"></i>
+          <i class="puff" style="--i:2"></i>
+          <img class="chassis" src="katson-truck.png" alt="" width="1020" height="363">
+        </div>
+      </div>
+
+      <form class="form" id="login-form">
+        <h2>Welcome</h2>
+        <p class="sub"></p>
+
+        <div class="group">
+          <label for="user">Username</label>
+          <input type="text" id="user" name="username" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+
+        <div class="group">
+          <label for="pass">Password</label>
+          <div class="pw">
+            <input type="password" id="pass" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="eye" id="eye" aria-label="Show password">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- <div class="row">
+          <label class="check"><input type="checkbox" checked><i></i>Keep me signed in</label>
+          <a href="#">Forgot password?</a>
+        </div> -->
+
+        <button class="btn" type="submit">
+          <!-- <svg class="mini" viewBox="0 0 60 30" aria-hidden="true"><rect x="0" y="2" width="32" height="18" rx="3"/><path d="M35 8h12l9 8v6H35z"/><circle cx="12" cy="24" r="4"/><circle cx="46" cy="24" r="4"/></svg> -->
+          <span>Sign in</span>
+        </button>
+
+        <p class="form-message" id="login-message" role="alert" hidden></p>
+        <p class="secure"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure, encrypted sign in</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  // show / hide password
+  const pass = document.getElementById('pass');
+  const eye  = document.getElementById('eye');
+  eye.addEventListener('click', () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    eye.classList.toggle('on', show);
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  const loginForm = document.getElementById('login-form');
+  const username = document.getElementById('user');
+  const message = document.getElementById('login-message');
+
+  loginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (username.value === 'Admin' && pass.value === 'Admin') {
+      window.location.href = '../index.html';
+      return;
+    }
+
+    message.textContent = 'Incorrect username or password.';
+    message.hidden = false;
+    pass.value = '';
+    pass.focus();
+  });
+</script>
+</body>
+</html>
